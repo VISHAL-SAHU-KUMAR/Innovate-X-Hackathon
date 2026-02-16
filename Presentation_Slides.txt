@@ -1,0 +1,255 @@
+# URBANSHIELD AI - PRESENTATION SLIDES
+
+## 🔷 Slide 1 – Project Title
+**UrbanShield AI**
+**Integrated Smart City Resilience Platform**
+
+AI-powered multi-agent system for climate risk prediction, urban anomaly detection, and infrastructure intelligence.
+
+Team Name: (Your Team)
+Domain: AI for Sustainable & Smart Cities
+
+---
+
+## 🔷 Slide 2 – Problem Statement
+**Urban Challenges Today**
+
+• Hyper-local flooding & heatwave risks
+• Unplanned traffic congestion
+• Sudden infrastructure failures (roads, pipelines)
+• Lack of real-time anomaly detection
+• Poor data integration across departments
+
+Cities lack:
+• Unified intelligence layer
+• Predictive analytics
+• Policy simulation capability
+• Explainable risk assessment
+
+---
+
+## 🔷 Slide 3 – Proposed Solution
+**UrbanShield AI**
+
+A modular AI platform that:
+
+• Predicts street-level climate risks
+• Detects infrastructure anomalies
+• Forecasts urban stress patterns
+• Provides explainable dashboards
+• Enables policy simulation via digital twin logic
+
+---
+
+## 🔷 Slide 4 – System Architecture
+**Core Modules**
+
+• Climate Risk Prediction Engine
+• Urban Anomaly Detection System
+• Predictive Infrastructure Maintenance
+• Privacy-Aware Monitoring Layer
+• Unified City Intelligence Dashboard
+
+**Architecture Stack:**
+• Frontend → HTML + Bootstrap + Chart.js
+• Backend → Flask
+• ML → Scikit-learn / Random Forest / Isolation Forest
+• Database → SQLite (via pandas)
+• Visualization → Leaflet.js / Chart.js
+• Deployment → Render / Railway
+
+---
+
+## 🔷 Slide 5 – Climate Risk Engine (Working Module)
+**Inputs:**
+• Historical weather data
+• Rainfall patterns
+• Temperature trends
+• Simulated sensor inputs
+
+**Model:**
+• Random Forest Classifier
+
+**Output:**
+• Flood risk score
+• Heatwave probability
+• Risk heatmap visualization
+
+**Explainability:**
+• Feature importance included.
+
+---
+
+## 🔷 Slide 6 – Urban Anomaly Detection
+**Model:**
+• Isolation Forest
+
+**Detects:**
+• Abnormal traffic spikes
+• Utility failure patterns
+• Resource stress
+
+**Output:**
+• Anomaly alert + confidence score
+
+---
+
+## 🔷 Slide 7 – Predictive Infrastructure Maintenance
+**Input:**
+• Vibration / stress sensor simulation
+• Road degradation dataset
+
+**Model:**
+• Binary classification (Failure / Safe)
+
+**Output:**
+• Failure probability
+• Maintenance priority ranking
+
+---
+
+## 🔷 Slide 8 – Privacy & Ethical AI Layer
+• Data anonymization module
+• No raw personal data stored
+• Risk-based recommendations only
+• Explainable outputs
+• Fairness validation logic
+• Ensures compliance readiness.
+
+---
+
+## 🔷 Slide 9 – Prototype Demonstration
+**Live Demo Includes:**
+
+• Area selection on map
+• Climate risk heatmap
+• Anomaly detection alert
+• Infrastructure failure probability
+• Dashboard analytics view
+
+---
+
+## 🔷 Slide 10 – Deployment Link
+**Live Prototype:**
+
+(Deploy your app to Render/Railway and add the link here)
+
+**GitHub Repository:**
+
+(Add your GitHub link here)
+
+**Google Drive (Full Code + Dataset):**
+
+(Add your Drive link here)
+
+**IMPORTANT:**
+Deploy link must be clickable in PPT.
+
+---
+
+## 🔷 Slide 11 – Innovation & Uniqueness
+• Multi-agent AI architecture
+• Modular scalable design
+• Combines climate + infrastructure + anomaly detection
+• City-scale digital twin concept
+• Explainable AI integrated
+• Policy simulation ready
+
+---
+
+## 🔷 Slide 12 – Scalability & Real-World Impact
+**Can be adopted by:**
+• Municipal Corporations
+• Smart City Projects
+• Disaster Management Authorities
+
+**Impact:**
+• Early risk warnings
+• Cost reduction
+• Infrastructure longevity
+• Improved urban resilience
+
+---
+
+## 🔷 Slide 13 – Business & Sustainability Model
+**Revenue Model:**
+• SaaS for municipalities
+• Annual subscription licensing
+• API integration for smart city dashboards
+• Data intelligence consulting
+
+**Long-Term:**
+• Integration with IoT devices
+• Real-time sensor feeds
+• AI-driven policy simulation
+
+---
+
+## 🔷 Slide 14 – Roadmap
+**Phase 1:**
+Prototype deployment
+
+**Phase 2:**
+Live sensor integration
+
+**Phase 3:**
+City-scale digital twin simulation
+
+**Phase 4:**
+Multi-city expansion
+
+---
+
+## 🔷 Slide 15 – Conclusion
+**UrbanShield AI is not just a predictive tool.**
+It is a unified intelligence system for resilient, sustainable, and future-ready cities.
+
+---
+
+## 🔷 Technical Implementation Details
+**Tech Stack Implemented:**
+• Backend: Flask
+• ML: Scikit-learn
+• Frontend: HTML + Bootstrap + Chart.js
+• Map: Leaflet.js
+• Database: SQLite
+• Deployment: Render / Railway
+
+**Folder Structure:**
+```
+UrbanShield-AI/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+├── config.py
+│
+├── models/
+│   ├── climate_model.pkl
+│   ├── anomaly_model.pkl
+│   └── infra_model.pkl
+│
+├── training/
+│   ├── train_climate.py
+│   ├── train_anomaly.py
+│   └── train_infra.py
+│
+├── static/
+│   ├── css/
+│   ├── js/
+│   └── images/
+│
+├── templates/
+│   ├── index.html
+│   └── dashboard.html
+│
+└── data/
+    ├── climate_data.csv
+    └── infra_data.csv
+```
+
+**How to Run:**
+1. Install dependencies: `pip install -r requirements.txt`
+2. Train models: `python training/train_climate.py`, etc.
+3. Run app: `python app.py`
+4. Visit: `http://localhost:5000`

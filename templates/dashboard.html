@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrbanShield Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .header {
+            background: linear-gradient(135deg, #198754, #0d6efd);
+            color: white;
+            padding: 1.5rem 0;
+            margin-bottom: 2rem;
+        }
+        .card {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border: none;
+            margin-bottom: 1.5rem;
+        }
+        .risk-high {
+            border-left: 5px solid #dc3545;
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .risk-medium {
+            border-left: 5px solid #ffc107;
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .risk-low {
+            border-left: 5px solid #198754;
+            background-color: #d1e7dd;
+            color: #0f5132;
+        }
+        .metric-card {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .metric-label {
+            font-size: 1rem;
+            color: #6c757d;
+        }
+        #map { 
+            height: 400px; 
+            width: 100%;
+            border-radius: 8px;
+        }
+        .alert-risk {
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header text-center">
+        <div class="container">
+            <h1 class="display-5 fw-bold">UrbanShield AI Dashboard</h1>
+            <p class="lead">Real-time Urban Risk Analysis & Predictions</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Risk Metrics Overview -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card metric-card {{ 'risk-high' if climate == 1 else 'risk-low' }}">
+                    <div class="metric-label">CLIMATE FLOOD RISK</div>
+                    <div class="metric-value">{{ 'HIGH' if climate == 1 else 'LOW' }}</div>
+                    <p>{{ 'Flood risk detected based on temperature, rainfall, and humidity levels' if climate == 1 else 'No significant flood risk detected' }}</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card metric-card {{ 'risk-high' if anomaly == -1 else 'risk-low' }}">
+                    <div class="metric-label">ANOMALY STATUS</div>
+                    <div class="metric-value">{{ 'ANOMALY' if anomaly == -1 else 'NORMAL' }}</div>
+                    <p>{{ 'Unusual activity detected in urban metrics' if anomaly == -1 else 'All metrics within normal range' }}</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card metric-card {{ 'risk-high' if infra == 1 else 'risk-low' }}">
+                    <div class="metric-label">INFRASTRUCTURE FAILURE RISK</div>
+                    <div class="metric-value">{{ 'HIGH' if infra == 1 else 'LOW' }}</div>
+                    <p>{{ 'Infrastructure failure likely based on vibration, load, and age factors' if infra == 1 else 'Infrastructure appears stable' }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Analysis -->
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Risk Analysis Report</h5>
+                    </div>
+                    <div class="card-body">
+                        <h6>Climate Risk Assessment</h6>
+                        <p>Based on the provided data (Temperature: {{ request.form.temperature }}, Rainfall: {{ request.form.rainfall }}, Humidity: {{ request.form.humidity }}), our model predicts {% if climate == 1 %}<span class="text-danger">high flood risk</span>{% else %}<span class="text-success">low flood risk</span>{% endif %}.</p>
+                        
+                        <h6>Infrastructure Health Assessment</h6>
+                        <p>With vibration level {{ request.form.vibration }}, load {{ request.form.load }}, and infrastructure age {{ request.form.age }}, the system indicates {% if infra == 1 %}<span class="text-danger">potential failure risk</span>{% else %}<span class="text-success">stable condition</span>{% endif %}.</p>
+                        
+                        <h6>Anomaly Detection</h6>
+                        <p>The system {% if anomaly == -1 %}<span class="text-danger">detected unusual patterns</span> that may require attention{% else %}<span class="text-success">did not detect any anomalies</span>{% endif %} in the current data.</p>
+                        
+                        {% if climate == 1 or infra == 1 or anomaly == -1 %}
+                        <div class="alert alert-warning" role="alert">
+                            <h6><i class="fas fa-exclamation-triangle"></i> Action Required</h6>
+                            <p>Based on the analysis, one or more risk factors have been identified. Please review the data and consider appropriate mitigation measures.</p>
+                        </div>
+                        {% else %}
+                        <div class="alert alert-success" role="alert">
+                            <h6><i class="fas fa-check-circle"></i> Status: All Clear</h6>
+                            <p>No significant risks detected in the current analysis. Continue monitoring for ongoing situational awareness.</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Charts Section -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5>Risk Visualization</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="riskChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map and Alerts -->
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Urban Risk Map</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="map"></div>
+                    </div>
+                </div>
+                
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5>Recent Alerts</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info">
+                            <small><strong>New Analysis Completed</strong><br>
+                            Climate risk: {{ 'High' if climate == 1 else 'Low' }}<br>
+                            Time: Just now</small>
+                        </div>
+                        <div class="alert alert-secondary">
+                            <small><strong>System Status</strong><br>
+                            All models operational<br>
+                            Last update: Just now</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="row mt-4">
+            <div class="col-12 text-center">
+                <a href="/" class="btn btn-secondary me-2">New Analysis</a>
+                <button class="btn btn-success" onclick="downloadReport()">Download Report</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Initialize the map
+        var map = L.map('map').setView([28.6139, 77.2090], 12); // Centered on Delhi as an example
+
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Get risk values from the rendered page
+        var climateRisk = {{ climate }};
+        var infraRisk = {{ infra }};
+        var anomalyDetected = {{ 1 if anomaly == -1 else 0 }};
+
+        // Add markers based on risk levels
+        if (climateRisk === 1) {
+            L.marker([28.6139, 77.2090]).addTo(map)
+                .bindPopup('<b>Climate Risk:</b> High flood probability')
+                .openPopup();
+        }
+        
+        if (infraRisk === 1) {
+            L.marker([28.55, 77.15]).addTo(map)
+                .bindPopup('<b>Infrastructure Alert:</b> Potential failure detected')
+                .openPopup();
+        }
+        
+        if (anomalyDetected === 1) {
+            L.marker([28.68, 77.25]).addTo(map)
+                .bindPopup('<b>Anomaly Detected:</b> Unusual activity pattern')
+                .openPopup();
+        }
+        
+        // Add a default marker if no risks
+        if (climateRisk === 0 && infraRisk === 0 && anomalyDetected === 0) {
+            L.marker([28.6139, 77.2090]).addTo(map)
+                .bindPopup('All systems normal')
+                .openPopup();
+        }
+    </script>
+    
+    <script>
+        // Risk chart visualization
+        const ctx = document.getElementById('riskChart').getContext('2d');
+        const riskChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Climate Risk', 'Anomaly Detection', 'Infrastructure Risk'],
+                datasets: [{
+                    label: 'Risk Level',
+                    data: [{{ climate }}, {{ 1 if anomaly == -1 else 0 }}, {{ infra }}],
+                    backgroundColor: [
+                        {{ '"#dc3545"' if climate == 1 else '"#198754"' }},
+                        {{ '"#dc3545"' if anomaly == -1 else '"#198754"' }},
+                        {{ '"#dc3545"' if infra == 1 else '"#198754"' }}
+                    ],
+                    borderColor: [
+                        'rgba(220, 53, 69, 1)',
+                        'rgba(255, 193, 7, 1)',
+                        'rgba(25, 135, 84, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 1,
+                        ticks: {
+                            callback: function(value) {
+                                if (value === 0) return 'Low';
+                                if (value === 1) return 'High';
+                                return value;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+        
+        function downloadReport() {
+            alert('Report download functionality would be implemented in a production environment');
+        }
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

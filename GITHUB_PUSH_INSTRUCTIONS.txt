@@ -1,0 +1,25 @@
+# GitHub Push Instructions
+
+To push your UrbanShield AI project to GitHub:
+
+1. Open Command Prompt or PowerShell
+2. Navigate to your project directory:
+   cd c:\Users\visha\Downloads\Innovate X Hackathon\UrbanShield-AI
+
+3. Initialize git repository:
+   git init
+
+4. Add all files:
+   git add .
+
+5. Commit changes:
+   git commit -m "Initial commit: UrbanShield AI - Integrated Smart City Resilience Platform"
+
+6. Add your remote repository:
+   git remote add origin https://github.com/VISHAL-SAHU-KUMAR/Innovate-X-Hackathon.git
+
+7. Push to GitHub:
+   git branch -M main
+   git push -u origin main
+
+That's it! Your project will be uploaded to your GitHub repository.
